@@ -1,7 +1,9 @@
 ;;; kde-connect-mode.el --- Live stream keys and cursor movement via D-Bus -*- lexical-binding: t; -*-
 
 ;; Author: Reto Hubmann (@steckerhalter)
-;; Version: 0.3.1
+;; Version: 0.3.2
+;; Package-Origin: (kde-connect-mode "https://github.com/steckerhalter/kde-connect-mode")
+;; URL: https://github.com/steckerhalter/kde-connect-mode
 ;; Package-Requires: ((emacs "26.1"))
 ;; Keywords: comm, convenience, hardware
 
