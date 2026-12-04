@@ -1,12 +1,27 @@
 ;;; kde-connect-mode.el --- Live stream keys and cursor movement via D-Bus -*- lexical-binding: t; -*-
 
-;; Author: Reto Hubmann (@steckerhalter)
+;; Author: Reto Hubmann <dev@hubmann.be>
 ;; Assisted-by: DeepSeek:V4.1-Flash
-;; Version: 0.3.2
+;; Version: 0.3.3
 ;; Package-Origin: (kde-connect-mode "https://github.com/steckerhalter/kde-connect-mode")
 ;; URL: https://github.com/steckerhalter/kde-connect-mode
 ;; Package-Requires: ((emacs "26.1"))
 ;; Keywords: comm, convenience, hardware
+
+;; This file is not part of GNU Emacs.
+
+;; This program is free software: you can redistribute it and/or modify
+;; it under the terms of the GNU General Public License as published by
+;; the Free Software Foundation, either version 3 of the License, or
+;; (at your option) any later version.
+;;
+;; This program is distributed in the hope that it will be useful,
+;; but WITHOUT ANY WARRANTY; without even the implied warranty of
+;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+;; GNU General Public License for more details.
+;;
+;; You should have received a copy of the GNU General Public License
+;; along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 ;;; Commentary:
 
@@ -22,9 +37,12 @@
   :prefix "kde-connect-")
 
 (defcustom kde-connect-device-name ""
-  "Name of the target device in KDE Connect."
+  "Name of the target device in KDE Connect.
+When empty, the first available device is used."
   :type 'string
   :group 'kde-connect)
+
+(defvar kde-connect-mode)               ; defined below via `define-minor-mode'
 
 (defun kde-connect--get-device-id ()
   "Retrieve the D-Bus device ID.
@@ -39,7 +57,7 @@ Otherwise, or if not found, fall back to the first available device."
         (let ((name (match-string 1 line))
               (id (match-string 2 line)))
           (unless first-id (setq first-id id))
-          (when (and kde-connect-device-name
+          (when (and (not (string-empty-p kde-connect-device-name))
                      (string= name kde-connect-device-name))
             (setq matched-id id)))))
     (or matched-id
@@ -89,11 +107,18 @@ Otherwise, or if not found, fall back to the first available device."
      ((eq this-command 'next-line)
       (kde-connect--dbus-call "" 7)))))
 
+;;;###autoload
 (defun kde-connect-quit ()
-  "Disable `kde-connect-mode' and close window."
+  "Disable `kde-connect-mode' and close the current window."
   (interactive)
   (kde-connect-mode -1)
   (quit-window))
+
+(defvar kde-connect-mode-map
+  (let ((map (make-sparse-keymap)))
+    (define-key map (kbd "C-c C-c") #'kde-connect-quit)
+    map)
+  "Keymap for `kde-connect-mode'.")
 
 ;;;###autoload
 (define-minor-mode kde-connect-mode

@@ -49,7 +49,7 @@ If left blank the first device that is found will be used.
 
 ### Commands
 
-- **`M-x kde-connect-scratchpad`**: Opens a dedicated distraction-free buffer (`*KDE Connect D-Bus*`) with the mode active.
+- **`M-x kde-connect-scratchpad`**: Opens a dedicated distraction-free buffer (`*KDE Connect Scratchpad*`) with the mode active.
 - **`M-x kde-connect-mode`**: Toggles live key streaming in your current buffer.
 - **`C-c C-c`**: Exits `kde-connect-mode` and closes the scratchpad window.
 
@@ -61,4 +61,5 @@ Reto Hubmann ([@steckerhalter](https://github.com/steckerhalter))
 
 ## License
 
-Distributed under the MIT License.
+Distributed under the GNU General Public License, version 3 or later.
+See the `LICENSE` file for details.
