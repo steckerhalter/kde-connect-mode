@@ -1,7 +1,6 @@
 ;;; kde-connect-mode.el --- Live stream keys and cursor movement via D-Bus -*- lexical-binding: t; -*-
 
-;; Author: Reto Hubmann <dev@hubmann.be>
-;; Assisted-by: DeepSeek:V4.1-Flash
+;; Author: Reto Hubmann (steckerhalter)
 ;; Version: 0.3.3
 ;; Package-Origin: (kde-connect-mode "https://github.com/steckerhalter/kde-connect-mode")
 ;; URL: https://github.com/steckerhalter/kde-connect-mode
