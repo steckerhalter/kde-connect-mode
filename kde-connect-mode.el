@@ -1,7 +1,7 @@
 ;;; kde-connect-mode.el --- Live stream keys and cursor movement via D-Bus -*- lexical-binding: t; -*-
 
 ;; Author: Reto Hubmann (@steckerhalter)
-;; Version: 0.3.0
+;; Version: 0.3.1
 ;; Package-Requires: ((emacs "26.1"))
 ;; Keywords: comm, convenience, hardware
 
@@ -74,13 +74,13 @@ Otherwise, or if not found, fall back to the first available device."
      ((memq this-command '(delete-backward-char backward-delete-char))
       (kde-connect--dbus-call "" 1))
      ;; Arrow Left (specialKey = 4)
-     ((eq this-command 'backward-char)
+     ((eq this-command 'left-char)
       (kde-connect--dbus-call "" 4))
      ;; Arrow Up (specialKey = 5)
      ((eq this-command 'previous-line)
       (kde-connect--dbus-call "" 5))
      ;; Arrow Right (specialKey = 6)
-     ((eq this-command 'forward-char)
+     ((eq this-command 'right-char)
       (kde-connect--dbus-call "" 6))
      ;; Arrow Down (specialKey = 7)
      ((eq this-command 'next-line)
@@ -96,6 +96,7 @@ Otherwise, or if not found, fall back to the first available device."
 (define-minor-mode kde-connect-mode
   "Minor mode that streams keystrokes and navigation live via D-Bus hooks."
   :lighter " KDE-DBus"
+  :keymap kde-connect-mode-map
   (if kde-connect-mode
       (progn
         (add-hook 'post-self-insert-hook #'kde-connect--on-self-insert nil t)
